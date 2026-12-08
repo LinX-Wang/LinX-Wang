@@ -39,7 +39,8 @@ jobs:
           test -s dist/github-contribution-grid-snake-dark.svg
           publish_dir="$RUNNER_TEMP/snake-publish"
           git worktree add --detach "$publish_dir"
-          if git fetch origin snake-output --depth=1; then
+          # FETCH_HEAD is private to each worktree; fetch where it is used.
+          if git -C "$publish_dir" fetch origin snake-output --depth=1; then
             git -C "$publish_dir" switch -c snake-output FETCH_HEAD
           else
             git -C "$publish_dir" switch --orphan snake-output
